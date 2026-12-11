@@ -7,3 +7,12 @@ data/mock/.eval_state_unused.json
 demo-video/node_modules/
 demo-video/out/stills/
 !demo-video/out/
+
+# never commit secrets
+.env
+.env.*
+*.pem
+*.key
+secrets.toml
+.streamlit/secrets.toml
+*credentials*
