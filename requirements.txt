@@ -1,3 +1,5 @@
 openpyxl
 pytest
 streamlit
+numpy
+scikit-learn
