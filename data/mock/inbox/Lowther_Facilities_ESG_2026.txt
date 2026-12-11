@@ -1,0 +1,13 @@
+FICTIONAL DATA - generated for a demo project, not real company data.
+
+Hi team, please find our 2026 ESG numbers below.
+
+- Total energy used: 26,870 MWh (2025: 26,766 MWh)
+- Renewable %: 48 % (2025: 48 %)
+- Employees (FTE): 1,535 FTE (2025: 1,641 FTE)
+- Board gender diversity - female: 38 % (2025: 40 %)
+- Responsible investment policy adopted: Yes (2025: Yes)
+- Reportable incidents: 0 count (2025: 0 count)
+
+Kind regards
+Finance team, Lowther Facilities

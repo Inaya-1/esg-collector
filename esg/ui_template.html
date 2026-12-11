@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ESG data review (fictional demo data)</title>
+<style>
+/* Tokens. System font, semantic colours, one accent. Spacing in rem so it follows the reader's text size. */
+:root {
+  color-scheme: light dark;
+  --bg: #f5f5f7; --surface: #ffffff; --surface-2: #fafafc; --text: #1d1d1f; --text-2: #6e6e73; --line: rgba(0,0,0,.08);
+  --accent: #0062ce; --accent-fill: #0071e3; --green: #1a7a33; --orange: #9a5200; --red: #c4001a;
+  --green-bg: rgba(52,199,89,.14); --orange-bg: rgba(255,159,10,.16); --red-bg: rgba(255,59,48,.12); --blue-bg: rgba(0,113,227,.10);
+  --glass: rgba(245,245,247,.72); --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
+  --ease: cubic-bezier(.32,.72,0,1);   /* critically damped feel: no overshoot */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#000; --surface:#1c1c1e; --surface-2:#232326; --text:#f5f5f7; --text-2:#a1a1a6; --line:rgba(255,255,255,.12);
+    --accent:#3f9eff; --accent-fill:#0a6fd0; --green:#30d158; --orange:#ff9f0a; --red:#ff6961; --glass: rgba(0,0,0,.66); --shadow: 0 8px 24px rgba(0,0,0,.5); }
+}
+:root[data-scheme="light"] { color-scheme: light; --bg: #f5f5f7; --surface: #ffffff; --surface-2: #fafafc; --text: #1d1d1f; --text-2: #6e6e73; --line: rgba(0,0,0,.08);
+  --accent: #0062ce; --accent-fill: #0071e3; --green: #1a7a33; --orange: #9a5200; --red: #c4001a; --glass: rgba(245,245,247,.72); --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06); }
+@media (prefers-contrast: more) { :root { --line: currentColor; --glass: var(--bg); } }
+@media (prefers-reduced-transparency: reduce) { :root { --glass: var(--bg); } .glass { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; } }
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.47 var(--font); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; font-weight: 600; }
+button { font: inherit; color: inherit; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Material: a translucent header, never stacked. */
+.glass { background: var(--glass); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
+header { position: sticky; top: 0; z-index: 5; padding: max(.75rem, env(safe-area-inset-top)) 1.25rem .75rem; display: flex; align-items: center; gap: 1rem; border-bottom: .5px solid var(--line); }
+header h1 { font-size: 1.0625rem; letter-spacing: -.01em; }
+header .tag { margin-left: auto; font-size: .75rem; color: var(--text-2); }
+.progress { display: flex; align-items: center; gap: .625rem; font-size: .8125rem; color: var(--text-2); }
+.bar { width: 7.5rem; height: .3125rem; border-radius: 9px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 100%; background: var(--green); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .5s var(--ease); }
+
+main { max-width: 75rem; margin: 0 auto; padding: 1.25rem; }
+.totals { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .75rem; margin-bottom: 1.25rem; }
+.card { background: var(--surface); border-radius: 1rem; box-shadow: var(--shadow); }
+.total { padding: .875rem 1rem; }
+.total .k { font-size: .75rem; color: var(--text-2); }
+.total .v { font-size: 1.5rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; margin-top: .125rem; }
+.total .v small { font-size: .8125rem; font-weight: 400; color: var(--text-2); letter-spacing: 0; margin-left: .25rem; }
+.total .n { font-size: .75rem; color: var(--text-2); }
+
+.layout { display: grid; grid-template-columns: 19rem 1fr; gap: 1.25rem; align-items: start; }
+.list { padding: .375rem; position: sticky; top: 4.25rem; max-height: calc(100vh - 5.5rem); overflow: auto; }
+.row { display: flex; align-items: center; gap: .75rem; width: 100%; text-align: left; border: 0; background: none; cursor: pointer;
+  padding: .625rem .75rem; min-height: 2.75rem; border-radius: .75rem; transition: background .15s, transform .1s ease-out; }
+.row:hover { background: var(--blue-bg); }
+.row:active { transform: scale(.97); }           /* feedback on pointer down, not on release */
+.row[aria-current="true"] { background: var(--accent-fill); color: #fff; }
+.row[aria-current="true"] .sub { color: #fff; }
+.row .name { font-weight: 500; letter-spacing: -.005em; }
+.row .sub { display: block; font-size: .75rem; color: var(--text-2); }
+.dot { width: .625rem; height: .625rem; border-radius: 50%; flex: none; background: var(--green); }
+.dot.warn { background: var(--orange); } .dot.wait { background: var(--red); }
+.row[aria-current="true"] .dot { box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
+
+.detail { padding: 1.25rem 1.5rem 1.5rem; min-height: 24rem; }
+.detail h2 { font-size: 1.75rem; letter-spacing: -.02em; line-height: 1.15; }
+.detail .lede { color: var(--text-2); margin: .25rem 0 1.25rem; }
+.back { display: none; border: 0; background: none; color: var(--accent); padding: .5rem .5rem .5rem 0; margin: -.25rem 0 .5rem; min-height: 2.75rem; cursor: pointer; font-size: 1rem; }
+h3 { font-size: .8125rem; color: var(--text-2); font-weight: 600; text-transform: none; margin: 1.5rem 0 .5rem; letter-spacing: .01em; }
+
+.issue { border-radius: .875rem; padding: .875rem 1rem; margin-bottom: .625rem; background: var(--orange-bg); display: grid; gap: .5rem; transition: background .3s, opacity .3s; }
+.issue.missing { background: var(--red-bg); } .issue.done { background: var(--green-bg); }
+.issue .t { font-weight: 600; letter-spacing: -.005em; }
+.issue .d { color: var(--text); }
+.issue .ev { font-size: .75rem; color: var(--text); opacity: .85; }
+.issue .acts { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .125rem; }
+.btn { border: 0; border-radius: 999px; padding: .5rem 1rem; min-height: 2.25rem; position: relative; cursor: pointer; font-weight: 500; transition: transform .1s ease-out, background .15s; }
+.btn::after { content: ""; position: absolute; inset: -.375rem; }   /* hit area padded beyond the visible button */
+.btn:active { transform: scale(.97); }
+.btn.primary { background: var(--accent-fill); color: #fff; }
+.btn.plain { background: var(--surface); color: var(--accent); box-shadow: inset 0 0 0 .5px var(--line); }
+.btn:focus-visible, .row:focus-visible, .back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wait-note { font-size: .8125rem; color: var(--text-2); }
+code { font: .75rem/1.4 ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface-2); padding: .125rem .375rem; border-radius: .375rem; }
+
+table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+th { text-align: left; font-weight: 500; color: var(--text-2); font-size: .75rem; padding: .375rem .5rem; }
+td { padding: .625rem .5rem; border-top: .5px solid var(--line); vertical-align: top; }
+td.r, th.r { text-align: right; }
+.chip { display: inline-block; white-space: nowrap; font-size: .6875rem; font-weight: 600; padding: .125rem .5rem; border-radius: 999px; }
+.chip.approved { background: var(--green-bg); color: var(--green); } .chip.blocked { background: var(--orange-bg); color: var(--orange); }
+.chip.missing { background: var(--red-bg); color: var(--red); } .chip.confirmed { background: var(--blue-bg); color: var(--accent); }
+.note { display: block; font-size: .6875rem; color: var(--text-2); }
+.src { color: var(--text-2); font-size: .75rem; }
+
+pre.mail { white-space: pre-wrap; font: .8125rem/1.5 var(--font); background: var(--surface-2); border-radius: .875rem; padding: .875rem 1rem; margin: 0 0 .5rem; }
+.empty { color: var(--text-2); padding: 1rem 0; }
+.toast { position: fixed; left: 50%; bottom: max(1.25rem, env(safe-area-inset-bottom)); transform: translate(-50%, 1rem) scale(.96); opacity: 0; filter: blur(4px);
+  padding: .625rem 1rem; border-radius: 999px; font-size: .875rem; pointer-events: none; transition: transform .35s var(--ease), opacity .25s, filter .25s; box-shadow: var(--shadow); }
+.toast.on { transform: translate(-50%, 0) scale(1); opacity: 1; filter: blur(0); }
+.fade { animation: in .28s var(--ease) both; }
+@keyframes in { from { opacity: 0; transform: translateY(6px); } }
+
+/* Narrow screens: list, then detail slides in over it. Transform + opacity only; a transition restarts from the live value, so it can be reversed mid-flight. */
+@media (max-width: 760px) {
+  main { padding: .75rem; position: relative; overflow-x: clip; }
+  .layout { display: block; }
+  .list { position: static; max-height: none; }
+  .detail { position: fixed; inset: 0; z-index: 8; border-radius: 0; overflow: auto; padding-top: max(.75rem, env(safe-area-inset-top)); transform: translateX(100%); transition: transform .4s var(--ease); visibility: hidden; }
+  .detail.open { transform: none; visibility: visible; }
+  .back { display: inline-block; }
+  .bar { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  .detail { transform: none; opacity: 0; transition: opacity .2s !important; } .detail.open { opacity: 1; }
+  .toast { transform: translate(-50%, 0); filter: none; }
+}
+</style>
+</head>
+<body>
+<header class="glass">
+  <h1>ESG data review</h1>
+  <div class="progress" aria-live="polite"><div class="bar"><i id="bar"></i></div><span id="prog"></span></div>
+  <span class="tag">Fictional demo data</span>
+</header>
+<main>
+  <section class="totals" id="totals" aria-label="Portfolio totals from approved values"></section>
+  <div class="layout">
+    <nav class="card list" id="list" aria-label="Portfolio companies"></nav>
+    <article class="card detail" id="detail" aria-live="polite"></article>
+  </div>
+</main>
+<div class="toast glass" id="toast" role="status"></div>
+<script>
+const D = /*DATA*/null;
+const KEY = "esg-review-preview-" + D.year;
+let local = {};                       // "Company|field" -> true: confirmed in this browser only
+try { local = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (n) => Math.round(n).toLocaleString("en-GB");
+const show = (v) => v.kind === "bool" ? (v.value ? "Yes" : "No") : v.value == null ? "—" : (Math.abs(v.value) >= 100 || Number.isInteger(v.value) ? fmt(v.value) : v.value.toFixed(1)) + (v.kind === "percent" ? "%" : "");
+const key = (c, f) => c + "|" + f;
+const isIn = (c, v) => v.status === "approved" || (v.status === "blocked" && local[key(c.name, v.key)]);   // counts toward totals
+let sel = null;
+
+function totals() {
+  const pick = (k) => D.companies.filter((c) => isIn(c, c.values.find((v) => v.key === k))).map((c) => c.values.find((v) => v.key === k).value);
+  const sum = (a) => a.reduce((x, y) => x + y, 0), avg = (a) => a.length ? sum(a) / a.length : 0;
+  const t = D.total_companies;
+  const s1 = pick("scope1"), s2 = pick("scope2"), en = pick("energy"), rp = pick("renewable_pct"), hc = pick("headcount"), bf = pick("board_female_pct"), po = pick("esg_policy"), inc = pick("incidents");
+  return [
+    ["Scope 1 emissions", fmt(sum(s1)), "tCO2e", s1.length], ["Scope 2 emissions", fmt(sum(s2)), "tCO2e", s2.length],
+    ["Energy consumption", fmt(sum(en)), "MWh", en.length], ["Renewable share, average", Math.round(avg(rp)) + "%", "", rp.length],
+    ["Employees", fmt(sum(hc)), "", hc.length], ["Women on boards, average", Math.round(avg(bf)) + "%", "", bf.length],
+    ["With an ESG policy", sum(po) + "", "of " + po.length, po.length], ["ESG incidents", fmt(sum(inc)), "", inc.length],
+  ].map(([k, v, u, n]) => `<div class="card total fade"><div class="k">${k}</div><div class="v num">${v}<small>${u}</small></div><div class="n">${n} of ${t} companies</div></div>`).join("");
+}
+
+function status(c) {
+  const open = c.values.filter((v) => (v.status === "blocked" && !local[key(c.name, v.key)]) || v.status === "missing");
+  const waiting = open.some((v) => v.status === "missing");
+  return { open: open.length, cls: open.length === 0 ? "" : waiting ? "wait" : "warn" };
+}
+
+function renderList() {
+  $("#list").innerHTML = D.companies.map((c) => {
+    const s = status(c);
+    const sub = s.open ? `${s.open} to resolve` : "All approved";
+    return `<button class="row" data-co="${esc(c.name)}" ${sel === c.name ? 'aria-current="true"' : ""}><span class="dot ${s.cls}" aria-hidden="true"></span><span><span class="name">${esc(c.name)}</span><span class="sub">${sub}</span></span></button>`;
+  }).join("");
+}
+
+function renderProgress() {
+  const all = D.companies.flatMap((c) => c.values.map((v) => [c, v]));
+  const n = all.filter(([c, v]) => isIn(c, v)).length;
+  $("#prog").textContent = `${n} of ${all.length} values approved`;
+  $("#bar").style.setProperty("--p", n / all.length);
+}
+
+function cmd(c, v) { return `python -m esg.cli approve "${c.name}" ${v.key} --reviewer "Your name"`; }
+
+function renderDetail(animate) {
+  const el = $("#detail");
+  const c = D.companies.find((x) => x.name === sel);
+  if (!c) { el.innerHTML = `<p class="empty">Choose a company to see what needs attention.</p>`; return; }
+  const s = status(c);
+  const attention = c.values.filter((v) => v.status === "blocked" || v.status === "missing");
+  let firstOpen = true;
+  const cards = attention.map((v) => {
+    const done = local[key(c.name, v.key)];
+    const blockers = v.issues.filter((i) => i.severity === "blocking");
+    const why = blockers.map((i) => esc(i.detail)).join("<br>") || "Needs a decision.";
+    const ev = v.source ? `${esc(v.source)} · ${esc(v.loc)}` : "Not found in the company's file";
+    let acts;
+    if (v.status === "missing") acts = `<span class="wait-note">Waiting for the company’s reply. Once you have the figure: <code>${esc(cmd(c, v))} --value 0</code></span>`;
+    else if (done) acts = `<span class="chip confirmed">Confirmed in this preview</span><button class="btn plain" data-undo="${esc(v.key)}">Undo</button>`;
+    else { const cls = firstOpen ? "primary" : "plain"; firstOpen = false; acts = `<button class="btn ${cls}" data-ok="${esc(v.key)}">Confirm as reported</button><button class="btn plain" data-copy="${esc(cmd(c, v))}">Copy command</button>`; }
+    return `<div class="issue ${v.status === "missing" ? "missing" : ""} ${done ? "done" : ""}"><div class="t">${esc(v.label)}</div><div class="d">${why}</div><div class="ev">${ev}</div><div class="acts">${acts}</div></div>`;
+  }).join("");
+  const rows = c.values.map((v) => {
+    const inn = isIn(c, v);
+    const chip = v.status === "approved" ? `<span class="chip approved">Approved</span>` : v.status === "missing" ? `<span class="chip missing">Missing</span>` : inn ? `<span class="chip confirmed">Confirmed</span>` : `<span class="chip blocked">Needs review</span>`;
+    const info = v.issues.filter((i) => i.severity === "info").map((i) => `<span class="note">${esc(i.detail)}</span>`).join("");
+    const prior = v.prior == null ? "—" : show({ ...v, value: v.prior });
+    return `<tr><td>${esc(v.label)}${info}</td><td class="r num">${show(v)}</td><td class="r num src">${prior}</td><td class="src">${v.source ? esc(v.source) + "<br>" + esc(v.loc) : ""}</td><td>${chip}</td></tr>`;
+  }).join("");
+  const mail = D.followups[c.name];
+  const mailText = mail ? `To: ${c.name}\nSubject: ${D.year} ESG data - ${mail.length} point(s) to confirm\n\n` + mail.map((q, i) => `${i + 1}. ${q}`).join("\n") : "";
+  el.innerHTML = `<button class="back" id="back" aria-label="Back to companies">‹ Companies</button>
+    <h2>${esc(c.name)}</h2>
+    <p class="lede">${s.open ? `${s.open} value${s.open > 1 ? "s" : ""} need${s.open > 1 ? "" : "s"} a decision before they count toward the totals.` : "Every value is approved and included in the totals."}</p>
+    ${attention.length ? `<h3>Needs attention</h3>${cards}` : ""}
+    <h3>All values</h3>
+    <table><thead><tr><th>Metric</th><th class="r">${D.year}</th><th class="r">${D.prior_year}</th><th>Source</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>
+    ${mail ? `<h3>Follow-up email draft</h3><pre class="mail">${esc(mailText)}</pre><button class="btn plain" data-copy-mail>Copy email</button>` : ""}`;
+  if (animate) el.classList.remove("fade"), void el.offsetWidth, el.classList.add("fade");
+}
+
+let tt;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 1800); }
+function copy(text, msg) { (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast(msg), () => toast("Select and copy manually")); }
+function refresh() { $("#totals").innerHTML = totals(); renderList(); renderProgress(); renderDetail(false); }
+function open(name) { sel = name; renderList(); renderDetail(true); $("#detail").classList.add("open"); if (matchMedia("(max-width:760px)").matches) $("#detail").scrollTop = 0; }
+
+document.addEventListener("click", (e) => {
+  const row = e.target.closest(".row"), b = e.target.closest("button");
+  if (row) return open(row.dataset.co);
+  if (!b) return;
+  const c = D.companies.find((x) => x.name === sel);
+  if (b.id === "back") { $("#detail").classList.remove("open"); return; }
+  if (b.dataset.ok) { local[key(c.name, b.dataset.ok)] = true; save(); refresh(); toast("Confirmed. Totals updated."); }
+  if (b.dataset.undo) { delete local[key(c.name, b.dataset.undo)]; save(); refresh(); toast("Undone"); }
+  if (b.dataset.copy) copy(b.dataset.copy, "Command copied");
+  if (b.hasAttribute("data-copy-mail")) copy(document.querySelector(".mail").textContent, "Email copied");
+});
+function save() { try { localStorage.setItem(KEY, JSON.stringify(local)); } catch (e) {} }
+
+sel = (D.companies.find((c) => status(c).open) || D.companies[0]).name;
+// Deep links: ?co=Company&confirm=Company|field,Company|field  (used to open the page in a given state; nothing is saved in this mode)
+const Q = new URLSearchParams(location.search);
+if (Q.get("scheme") === "light") document.documentElement.dataset.scheme = "light";   // force light (used for the demo video)
+if (Q.has("co") && D.companies.some((c) => c.name === Q.get("co"))) sel = Q.get("co");
+if (Q.has("confirm")) { local = {}; Q.get("confirm").split(",").filter(Boolean).forEach((k) => { local[k] = true; }); save = () => {}; }
+refresh();
+if (!matchMedia("(max-width:760px)").matches) $("#detail").classList.add("open");
+</script>
+</body>
+</html>

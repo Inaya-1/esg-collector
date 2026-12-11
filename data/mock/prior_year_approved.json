@@ -1,0 +1,122 @@
+{
+  "Alder Freight": {
+    "scope1": 6105,
+    "scope2": 9386,
+    "energy": 29875,
+    "renewable_pct": 51,
+    "headcount": 347,
+    "board_female_pct": 14,
+    "esg_policy": 1,
+    "incidents": 1
+  },
+  "Birchfield Dental": {
+    "scope1": 7755,
+    "scope2": 3652,
+    "energy": 41057,
+    "renewable_pct": 17,
+    "headcount": 1064,
+    "board_female_pct": 13,
+    "esg_policy": 0,
+    "incidents": 0
+  },
+  "Calder Logistics": {
+    "scope1": 5854,
+    "scope2": 6277,
+    "energy": 48695,
+    "renewable_pct": 21,
+    "headcount": 572,
+    "board_female_pct": 22,
+    "esg_policy": 1,
+    "incidents": 0
+  },
+  "Dunmore Health": {
+    "scope1": 5946,
+    "scope2": 5701,
+    "energy": 33699,
+    "renewable_pct": 33,
+    "headcount": 1377,
+    "board_female_pct": 25,
+    "esg_policy": 1,
+    "incidents": 0
+  },
+  "Elmstead Software": {
+    "scope1": 1999,
+    "scope2": 1083,
+    "energy": 31402,
+    "renewable_pct": 20,
+    "headcount": 1551,
+    "board_female_pct": 19,
+    "esg_policy": 0,
+    "incidents": 2
+  },
+  "Fenwick Labs": {
+    "scope1": 6537,
+    "scope2": 7277,
+    "energy": 42004,
+    "renewable_pct": 61,
+    "headcount": 2018,
+    "board_female_pct": 14,
+    "esg_policy": 1,
+    "incidents": 1
+  },
+  "Garrow Staffing": {
+    "scope1": 8101,
+    "scope2": 6007,
+    "energy": 29283,
+    "renewable_pct": 66,
+    "headcount": 1571,
+    "board_female_pct": 11,
+    "esg_policy": 0,
+    "incidents": 1
+  },
+  "Hartley Care": {
+    "scope1": 7205,
+    "scope2": 10809,
+    "energy": 36539,
+    "renewable_pct": 15,
+    "headcount": 831,
+    "board_female_pct": 38,
+    "esg_policy": 0,
+    "incidents": 3
+  },
+  "Ironbridge Services": {
+    "scope1": 7033,
+    "scope2": 10896,
+    "energy": 13890,
+    "renewable_pct": 15,
+    "headcount": 871,
+    "board_female_pct": 19,
+    "esg_policy": 1,
+    "incidents": 0
+  },
+  "Juniper Clinics": {
+    "scope1": 6020,
+    "scope2": 9293,
+    "energy": 49252,
+    "renewable_pct": 64,
+    "headcount": 2261,
+    "board_female_pct": 13,
+    "esg_policy": 0,
+    "incidents": 3
+  },
+  "Kestrel Compliance": {
+    "scope1": 4220,
+    "scope2": 3919,
+    "energy": 11204,
+    "renewable_pct": 31,
+    "headcount": 365,
+    "board_female_pct": 16,
+    "esg_policy": 1,
+    "incidents": 3
+  },
+  "Lowther Facilities": {
+    "scope1": 3233,
+    "scope2": 3754,
+    "energy": 26766,
+    "renewable_pct": 48,
+    "headcount": 1641,
+    "board_female_pct": 40,
+    "esg_policy": 1,
+    "incidents": 0
+  }
+}

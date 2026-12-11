@@ -1,0 +1,18 @@
+{
+  "name": "esg-collector-demo",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "prep": "python3 prep.py",
+    "studio": "remotion studio src/index.ts",
+    "render": "python3 prep.py && remotion render src/index.ts Demo out/demo.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "@types/react": "^19.3.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549",
+    "typescript": "^7.0.2"
+  }
+}

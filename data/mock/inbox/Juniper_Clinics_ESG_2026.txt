@@ -1,0 +1,14 @@
+FICTIONAL DATA - generated for a demo project, not real company data.
+
+Hi team, please find our 2026 ESG numbers below.
+
+- Scope 1 emissions: 5,964 tCO2e (2025: 6,020 tCO2e)
+- Scope 2 emissions: 9,217 tCO2e (2025: 9,293 tCO2e)
+- Total energy consumption: 46,230 MWh (2025: 49,252 MWh)
+- Renewable energy share: 66 % (2025: 64 %)
+- Headcount: 2,105 FTE (2025: 2,261 FTE)
+- ESG policy in place: No (2025: No)
+- ESG incidents: 3 count (2025: 3 count)
+
+Kind regards
+Finance team, Juniper Clinics

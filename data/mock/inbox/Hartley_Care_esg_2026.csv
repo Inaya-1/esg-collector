@@ -1,0 +1,16 @@
+# FICTIONAL DATA - generated for a demo project, not real company data.
+metric,value,unit,year
+Scope 1 (direct emissions),6989,tCO2e,2026
+Scope 2 (indirect emissions),10.211,ktCO2e,2026
+Energy use,36447,MWh,2026
+Share of renewable electricity,15,%,2026
+Number of employees,870,FTE,2026
+Women on board,42,%,2026
+Formal sustainability policy,No,yes/no,2026
+Scope 1 (direct emissions),7205,tCO2e,2025
+Scope 2 (indirect emissions),10.809,ktCO2e,2025
+Energy use,36539,MWh,2025
+Share of renewable electricity,15,%,2025
+Number of employees,831,FTE,2025
+Women on board,38,%,2025
+Formal sustainability policy,No,yes/no,2025

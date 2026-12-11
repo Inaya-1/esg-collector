@@ -1,0 +1,15 @@
+FICTIONAL DATA - generated for a demo project, not real company data.
+
+Hi team, please find our 2026 ESG numbers below.
+
+- Scope 1 (direct emissions): 3,997 tCO2e (2025: 4,220 tCO2e)
+- Scope 2 (indirect emissions): 3,677 tCO2e (2025: 3,919 tCO2e)
+- Energy use: 11,041 MWh (2025: 11,204 MWh)
+- Share of renewable electricity: 29 % (2025: 31 %)
+- Number of employees: 393 FTE (2025: 365 FTE)
+- Women on board: 16 % (2025: 16 %)
+- Formal sustainability policy: Yes (2025: Yes)
+- Number of ESG incidents: 3 count (2025: 3 count)
+
+Kind regards
+Finance team, Kestrel Compliance

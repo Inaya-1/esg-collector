@@ -1,0 +1,27 @@
+{
+  "n_files": 12,
+  "n_values_in_files": 91,
+  "extraction_accuracy": 1.0,
+  "extraction_wrong": [],
+  "n_planted": 13,
+  "issue_recall": 1.0,
+  "missed": [],
+  "n_flags": 14,
+  "issue_precision": 0.9285714285714286,
+  "extra_flags": [
+    [
+      "Elmstead Software",
+      "renewable_pct",
+      "yoy_jump"
+    ]
+  ],
+  "n_published": 85,
+  "unsafe_publish_rate": 0.0,
+  "n_unsafe": 0,
+  "wrong_published": 0,
+  "skipped_files": [
+    "Mallory_Group_Sustainability_Report_2026.pdf"
+  ],
+  "followup_companies": 9,
+  "followup_questions": 11
+}

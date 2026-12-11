@@ -1,0 +1,6 @@
+files: 12 companies (+ skipped: Mallory_Group_Sustainability_Report_2026.pdf)
+field extraction accuracy   100%  (91 values written in files)
+issue recall                100%  (13 planted problems)  missed: none
+issue precision              93%  (14 flags)  extra: [('Elmstead Software', 'renewable_pct', 'yoy_jump')]
+unsafe publish rate           0%  (0 of 85 published values carried a blocking problem)
+follow-up questions drafted: 11 across 9 companies

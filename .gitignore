@@ -1,0 +1,9 @@
+.esg_state/
+out/
+__pycache__/
+.pytest_cache/
+.venv/
+data/mock/.eval_state_unused.json
+demo-video/node_modules/
+demo-video/out/stills/
+!demo-video/out/

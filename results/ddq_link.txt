@@ -1,0 +1,30 @@
+
+== before: ESG questions ready and correct 0/8, wrong-but-ready 3, can't answer 5
+   DDQ's own 30 golden questions, status accuracy 97%
+   -- ready         What were the total Scope 1 emissions of the portfolio companies in 2026?
+   -- ready         What were the total Scope 2 emissions of the portfolio companies in 2026?
+   -- ready         How many portfolio companies reported Scope 1 emissions data for 2026?
+   -- cant_answer   What is the average share of renewable energy used across the portfolio companies?
+   -- cant_answer   How many people do the portfolio companies employ in total?
+   -- cant_answer   What proportion of portfolio company board seats are held by women?
+   -- cant_answer   How many portfolio companies have a formal ESG policy in place?
+   -- cant_answer   How many ESG incidents did the portfolio companies record in 2026?
+
+== after: ESG questions ready and correct 8/8, wrong-but-ready 0, can't answer 0
+   DDQ's own 30 golden questions, status accuracy 97%
+   OK ready         What were the total Scope 1 emissions of the portfolio companies in 2026?
+        expects ['53,614']  ->  9 of 12 portfolio companies reported Scope 1 emissions for 2026, totalling 53,614 tCO2e.
+   OK ready         What were the total Scope 2 emissions of the portfolio companies in 2026?
+        expects ['56,328']  ->  9 of 12 portfolio companies reported Scope 2 emissions for 2026, totalling 56,328 tCO2e.
+   OK ready         How many portfolio companies reported Scope 1 emissions data for 2026?
+        expects ['9 of 12']  ->  9 of 12 portfolio companies reported Scope 1 emissions for 2026, totalling 53,614 tCO2e.
+   OK ready         What is the average share of renewable energy used across the portfolio companies?
+        expects ['39%']  ->  12 of 12 portfolio companies reported energy consumption for 2026, totalling 385,472 MWh. The average share of
+   OK ready         How many people do the portfolio companies employ in total?
+        expects ['12,816']  ->  The 11 reporting portfolio companies employed 12,816 people in total in 2026. Women held an average of 21% of 
+   OK ready         What proportion of portfolio company board seats are held by women?
+        expects ['21%']  ->  The 11 reporting portfolio companies employed 12,816 people in total in 2026. Women held an average of 21% of 
+   OK ready         How many portfolio companies have a formal ESG policy in place?
+        expects ['6 of 11']  ->  The 11 reporting portfolio companies employed 12,816 people in total in 2026. Women held an average of 21% of 
+   OK ready         How many ESG incidents did the portfolio companies record in 2026?
+        expects ['11']  ->  The 11 reporting portfolio companies recorded 11 ESG incidents in 2026.

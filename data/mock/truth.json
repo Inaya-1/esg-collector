@@ -1,0 +1,186 @@
+{
+  "values": {
+    "Alder Freight": {
+      "scope1": 6257,
+      "scope2": 10172,
+      "energy": 28640,
+      "renewable_pct": 48,
+      "headcount": 345,
+      "board_female_pct": 13,
+      "esg_policy": 1,
+      "incidents": 1
+    },
+    "Birchfield Dental": {
+      "scope1": 8497,
+      "scope2": 3390,
+      "energy": 44117,
+      "renewable_pct": 17,
+      "headcount": 1007,
+      "board_female_pct": 12,
+      "esg_policy": 0,
+      "incidents": 0
+    },
+    "Calder Logistics": {
+      "scope1": 15220,
+      "scope2": 5846,
+      "energy": 45322,
+      "renewable_pct": 20,
+      "headcount": 596,
+      "board_female_pct": 22,
+      "esg_policy": 1,
+      "incidents": 0
+    },
+    "Dunmore Health": {
+      "scope1": 5558,
+      "scope2": 5553,
+      "energy": 34006,
+      "renewable_pct": 32,
+      "headcount": 1378,
+      "board_female_pct": 26,
+      "incidents": 0
+    },
+    "Elmstead Software": {
+      "scope1": 1853,
+      "scope2": 1127,
+      "energy": 33211,
+      "renewable_pct": 135,
+      "headcount": 1671,
+      "board_female_pct": 19,
+      "esg_policy": 0,
+      "incidents": 2
+    },
+    "Fenwick Labs": {
+      "scope1": 6572,
+      "scope2": 7565,
+      "energy": 39102,
+      "renewable_pct": 64,
+      "headcount": 2092,
+      "board_female_pct": 15,
+      "esg_policy": 1,
+      "incidents": 1
+    },
+    "Garrow Staffing": {
+      "scope1": 7698,
+      "scope2": 5653,
+      "energy": 27251,
+      "renewable_pct": 70,
+      "headcount": 628,
+      "board_female_pct": 11,
+      "esg_policy": 0,
+      "incidents": 1
+    },
+    "Hartley Care": {
+      "scope1": 6989,
+      "scope2": 10211,
+      "energy": 36447,
+      "renewable_pct": 15,
+      "headcount": 870,
+      "board_female_pct": 42,
+      "esg_policy": 0
+    },
+    "Ironbridge Services": {
+      "scope1": 6486,
+      "scope2": 11654,
+      "energy": 13235,
+      "renewable_pct": 15,
+      "headcount": 824,
+      "board_female_pct": 19,
+      "esg_policy": 1,
+      "incidents": 0
+    },
+    "Juniper Clinics": {
+      "scope1": 5964,
+      "scope2": 9217,
+      "energy": 46230,
+      "renewable_pct": 66,
+      "headcount": 2105,
+      "esg_policy": 0,
+      "incidents": 3
+    },
+    "Kestrel Compliance": {
+      "scope1": 3997,
+      "scope2": 3677,
+      "energy": 11041,
+      "renewable_pct": 29,
+      "headcount": 393,
+      "board_female_pct": 16,
+      "esg_policy": 1,
+      "incidents": 3
+    },
+    "Lowther Facilities": {
+      "energy": 26870,
+      "renewable_pct": 48,
+      "headcount": 1535,
+      "board_female_pct": 38,
+      "esg_policy": 1,
+      "incidents": 0
+    }
+  },
+  "planted": [
+    {
+      "company": "Alder Freight",
+      "field": "scope1",
+      "type": "total_mismatch"
+    },
+    {
+      "company": "Birchfield Dental",
+      "field": "energy",
+      "type": "unit_converted"
+    },
+    {
+      "company": "Calder Logistics",
+      "field": "scope1",
+      "type": "yoy_jump"
+    },
+    {
+      "company": "Dunmore Health",
+      "field": "esg_policy",
+      "type": "missing"
+    },
+    {
+      "company": "Elmstead Software",
+      "field": "renewable_pct",
+      "type": "out_of_range"
+    },
+    {
+      "company": "Fenwick Labs",
+      "field": "scope2",
+      "type": "restatement"
+    },
+    {
+      "company": "Garrow Staffing",
+      "field": "headcount",
+      "type": "yoy_jump"
+    },
+    {
+      "company": "Hartley Care",
+      "field": "scope2",
+      "type": "unit_converted"
+    },
+    {
+      "company": "Hartley Care",
+      "field": "incidents",
+      "type": "missing"
+    },
+    {
+      "company": "Ironbridge Services",
+      "field": "renewable_pct",
+      "type": "unit_converted"
+    },
+    {
+      "company": "Juniper Clinics",
+      "field": "board_female_pct",
+      "type": "missing"
+    },
+    {
+      "company": "Lowther Facilities",
+      "field": "scope1",
+      "type": "missing"
+    },
+    {
+      "company": "Lowther Facilities",
+      "field": "scope2",
+      "type": "missing"
+    }
+  ]
+}

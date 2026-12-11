@@ -1,0 +1,212 @@
+{
+ "files": [
+  "Alder_Freight_ESG_2026.xlsx",
+  "Birchfield_Dental_ESG_2026.xlsx",
+  "Calder_Logistics_ESG_2026.xlsx",
+  "Dunmore_Health_ESG_2026.xlsx",
+  "Elmstead_Software_ESG_2026.xlsx",
+  "Fenwick_Labs_ESG_2026.xlsx",
+  "Garrow_Staffing_esg_2026.csv",
+  "Hartley_Care_esg_2026.csv",
+  "Ironbridge_Services_esg_2026.csv",
+  "Juniper_Clinics_ESG_2026.txt",
+  "Kestrel_Compliance_ESG_2026.txt",
+  "Lowther_Facilities_ESG_2026.txt",
+  "Mallory_Group_Sustainability_Report_2026.pdf"
+ ],
+ "n_issues": 14,
+ "n_blocking": 11,
+ "n_values_read": 91,
+ "n_followups": 11,
+ "n_follow_companies": 9,
+ "n_values": 96,
+ "n_approved": 85,
+ "scope1_total": 53614.0,
+ "calder_scope1": 15220.0,
+ "scope1_after": 68834.0,
+ "extraction": 1.0,
+ "recall": 1.0,
+ "n_planted": 13,
+ "unsafe": 0,
+ "n_published": 85,
+ "ddq_before": {
+  "rows": [
+   {
+    "question": "What were the total Scope 1 emissions of the portfolio companies in 2026?",
+    "must": [
+     "53,614"
+    ],
+    "status": "ready",
+    "correct": false,
+    "cites_collector_doc": false,
+    "answer": "Each portfolio company agrees a set of ESG key performance indicators in its first 100 days of ownership. Portfolio companies report Scope 1 and Scope 2 emissions annually."
+   },
+   {
+    "question": "What were the total Scope 2 emissions of the portfolio companies in 2026?",
+    "must": [
+     "56,328"
+    ],
+    "status": "ready",
+    "correct": false,
+    "cites_collector_doc": false,
+    "answer": "Each portfolio company agrees a set of ESG key performance indicators in its first 100 days of ownership. Portfolio companies report Scope 1 and Scope 2 emissions annually."
+   },
+   {
+    "question": "How many portfolio companies reported Scope 1 emissions data for 2026?",
+    "must": [
+     "9 of 12"
+    ],
+    "status": "ready",
+    "correct": false,
+    "cites_collector_doc": false,
+    "answer": "Each portfolio company agrees a set of ESG key performance indicators in its first 100 days of ownership. Portfolio companies report Scope 1 and Scope 2 emissions annually."
+   },
+   {
+    "question": "What is the average share of renewable energy used across the portfolio companies?",
+    "must": [
+     "39%"
+    ],
+    "status": "cant_answer",
+    "correct": false,
+    "cites_collector_doc": false,
+    "answer": ""
+   },
+   {
+    "question": "How many people do the portfolio companies employ in total?",
+    "must": [
+     "12,816"
+    ],
+    "status": "cant_answer",
+    "correct": false,
+    "cites_collector_doc": false,
+    "answer": ""
+   },
+   {
+    "question": "What proportion of portfolio company board seats are held by women?",
+    "must": [
+     "21%"
+    ],
+    "status": "cant_answer",
+    "correct": false,
+    "cites_collector_doc": false,
+    "answer": ""
+   },
+   {
+    "question": "How many portfolio companies have a formal ESG policy in place?",
+    "must": [
+     "6 of 11"
+    ],
+    "status": "cant_answer",
+    "correct": false,
+    "cites_collector_doc": false,
+    "answer": ""
+   },
+   {
+    "question": "How many ESG incidents did the portfolio companies record in 2026?",
+    "must": [
+     "11"
+    ],
+    "status": "cant_answer",
+    "correct": false,
+    "cites_collector_doc": false,
+    "answer": ""
+   }
+  ],
+  "ready_and_correct": 0,
+  "wrong_ready": 3,
+  "cant_answer": 5,
+  "n": 8,
+  "ddq_golden_status_accuracy": 0.9666666666666667,
+  "ddq_golden_n": 30
+ },
+ "ddq_after": {
+  "rows": [
+   {
+    "question": "What were the total Scope 1 emissions of the portfolio companies in 2026?",
+    "must": [
+     "53,614"
+    ],
+    "status": "ready",
+    "correct": true,
+    "cites_collector_doc": true,
+    "answer": "9 of 12 portfolio companies reported Scope 1 emissions for 2026, totalling 53,614 tCO2e."
+   },
+   {
+    "question": "What were the total Scope 2 emissions of the portfolio companies in 2026?",
+    "must": [
+     "56,328"
+    ],
+    "status": "ready",
+    "correct": true,
+    "cites_collector_doc": true,
+    "answer": "9 of 12 portfolio companies reported Scope 2 emissions for 2026, totalling 56,328 tCO2e."
+   },
+   {
+    "question": "How many portfolio companies reported Scope 1 emissions data for 2026?",
+    "must": [
+     "9 of 12"
+    ],
+    "status": "ready",
+    "correct": true,
+    "cites_collector_doc": true,
+    "answer": "9 of 12 portfolio companies reported Scope 1 emissions for 2026, totalling 53,614 tCO2e."
+   },
+   {
+    "question": "What is the average share of renewable energy used across the portfolio companies?",
+    "must": [
+     "39%"
+    ],
+    "status": "ready",
+    "correct": true,
+    "cites_collector_doc": true,
+    "answer": "12 of 12 portfolio companies reported energy consumption for 2026, totalling 385,472 MWh. The average share of renewable energy across the 11 reporting portfolio companies was 39%."
+   },
+   {
+    "question": "How many people do the portfolio companies employ in total?",
+    "must": [
+     "12,816"
+    ],
+    "status": "ready",
+    "correct": true,
+    "cites_collector_doc": true,
+    "answer": "The 11 reporting portfolio companies employed 12,816 people in total in 2026. Women held an average of 21% of board seats across the 11 reporting portfolio companies. 6 of 11 reporting portfolio companies have a formal ESG policy in place."
+   },
+   {
+    "question": "What proportion of portfolio company board seats are held by women?",
+    "must": [
+     "21%"
+    ],
+    "status": "ready",
+    "correct": true,
+    "cites_collector_doc": true,
+    "answer": "The 11 reporting portfolio companies employed 12,816 people in total in 2026. Women held an average of 21% of board seats across the 11 reporting portfolio companies. 6 of 11 reporting portfolio companies have a formal ESG policy in place."
+   },
+   {
+    "question": "How many portfolio companies have a formal ESG policy in place?",
+    "must": [
+     "6 of 11"
+    ],
+    "status": "ready",
+    "correct": true,
+    "cites_collector_doc": true,
+    "answer": "The 11 reporting portfolio companies employed 12,816 people in total in 2026. Women held an average of 21% of board seats across the 11 reporting portfolio companies. 6 of 11 reporting portfolio companies have a formal ESG policy in place."
+   },
+   {
+    "question": "How many ESG incidents did the portfolio companies record in 2026?",
+    "must": [
+     "11"
+    ],
+    "status": "ready",
+    "correct": true,
+    "cites_collector_doc": true,
+    "answer": "The 11 reporting portfolio companies recorded 11 ESG incidents in 2026."
+   }
+  ],
+  "ready_and_correct": 8,
+  "wrong_ready": 0,
+  "cant_answer": 0,
+  "n": 8,
+  "ddq_golden_status_accuracy": 0.9666666666666667,
+  "ddq_golden_n": 30
+ }
+}

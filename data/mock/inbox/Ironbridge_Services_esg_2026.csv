@@ -1,0 +1,18 @@
+# FICTIONAL DATA - generated for a demo project, not real company data.
+metric,value,unit,year
+Direct emissions - Scope 1,6486,tCO2e,2026
+Indirect emissions - Scope 2,11654,tCO2e,2026
+Total energy used,13235,MWh,2026
+Renewable %,0.15,fraction,2026
+Employees (FTE),824,FTE,2026
+Board gender diversity - female,19,%,2026
+Responsible investment policy adopted,Yes,yes/no,2026
+Reportable incidents,0,count,2026
+Direct emissions - Scope 1,7033,tCO2e,2025
+Indirect emissions - Scope 2,10896,tCO2e,2025
+Total energy used,13890,MWh,2025
+Renewable %,0.15,fraction,2025
+Employees (FTE),871,FTE,2025
+Board gender diversity - female,19,%,2025
+Responsible investment policy adopted,Yes,yes/no,2025
+Reportable incidents,0,count,2025
