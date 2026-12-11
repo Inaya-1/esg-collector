@@ -10,6 +10,9 @@ questions with citations and **no change to its code**.
 
 ## Run it (free, offline)
 
+Clone this repo and [ddq-copilot](https://github.com/Inaya-1/ddq-copilot) side by side (the DDQ link eval and the Streamlit app look for `../ddq-copilot`).
+
+
 ```bash
 pip install -r requirements.txt
 python data/mock/build_mock.py          # regenerate the fictional inbox + answer key
